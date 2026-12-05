@@ -3,10 +3,13 @@
 // <MAKEFUN_OUTPUT_DIR>/entry.txt and prints it to stdout.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  'Windows updated at 3 a.m., restarted my laptop, and reopened the 47 tabs I had just closed — including the one that asked "Are you sure?"';
+const SEGMENT_HEAD =
+  "Windows updated at 3 a.m., restarted my laptop, and reopened the 47 tabs I had just closed — ";
+const SEGMENT_TAIL = 'including the one that asked "Are you sure?"';
+const LINE = SEGMENT_HEAD + SEGMENT_TAIL;
 
-const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(destination, { recursive: true });
-writeFileSync(`${destination}/entry.txt`, LINE, "utf8");
+const OUTPUT_FILE = "entry.txt";
+const entryNest = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(entryNest, { recursive: true });
+writeFileSync(`${entryNest}/${OUTPUT_FILE}`, LINE, "utf8");
 console.log(LINE);
